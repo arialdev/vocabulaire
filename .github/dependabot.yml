@@ -8,6 +8,13 @@ updates:
       default-days: 1
     groups:
       minor-and-patch:
+        patterns:
+          - "*"
+        # React Native 0.x minor releases can break native projects. Keep both
+        # packages individual so they can be reviewed with the matching SDK.
+        exclude-patterns:
+          - react-native
+          - "@react-native/jest-preset"
         update-types:
           - minor
           - patch
