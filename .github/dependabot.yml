@@ -9,8 +9,21 @@ updates:
     groups:
       dependencies:
         dependency-type: production
+        # React Native 0.x minor releases can break native projects. Keep it
+        # individual so it can be reviewed with the matching Expo SDK.
+        exclude-patterns:
+          - react-native
+        update-types:
+          - minor
+          - patch
       dev-dependencies:
         dependency-type: development
+        # The React Native Jest preset must match the installed React Native.
+        exclude-patterns:
+          - "@react-native/jest-preset"
+        update-types:
+          - minor
+          - patch
     commit-message:
       prefix: "build(deps)"
       prefix-development: "build(deps-dev)"
